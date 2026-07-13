@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>My Bookings</h3>
+    <p class="text-muted">Current status of your booked treks</p>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Trek</th><th>Location</th><th>Start Date</th><th>End Date</th><th>Booking Date</th><th>Status</th><th class="text-end">Action</th></tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking['trek_name'] }}</td>
+                    <td>{{ booking['location'] }}</td>
+                    <td>{{ booking['start_date'] }}</td>
+                    <td>{{ booking['end_date'] }}</td>
+                    <td>{{ booking['booking_date'] }}</td>
+                    <td><span class="badge text-bg-light border">{{ booking['status'] }}</span></td>
+                    <td class="text-end">
+                        {% if booking['status'] == 'Booked' %}
+                        <a href="{{ url_for('cancel_booking', booking_id=booking['booking_id']) }}" class="btn btn-sm btn-outline-danger">Cancel</a>
+                        {% else %}
+                        <button type="button" class="btn btn-sm btn-secondary" disabled>{{ booking['status'] }}</button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-muted text-center py-4">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

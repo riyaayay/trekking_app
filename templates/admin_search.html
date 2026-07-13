@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Search</h3>
+    <p class="text-muted">Search across treks, staff and users by name or ID</p>
+</div>
+
+<form method="GET" class="card p-3 mb-4">
+    <div class="input-group">
+        <input type="text" name="query" class="form-control" placeholder="Search by name or ID" value="{{ query }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="table-card h-100">
+            <h6 class="text-muted mb-3">Treks ({{ treks|length }})</h6>
+            <ul class="list-group list-group-flush">
+                {% for trek in treks %}
+                <li class="list-group-item px-0">
+                    <div class="fw-semibold">{{ trek['name'] }}</div>
+                    <div class="small text-muted">ID {{ trek['trek_id'] }} &middot; {{ trek['location'] }} &middot; {{ trek['status'] }}</div>
+                </li>
+                {% else %}
+                <li class="list-group-item px-0 text-muted">No treks found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="table-card h-100">
+            <h6 class="text-muted mb-3">Users ({{ users|length }})</h6>
+            <ul class="list-group list-group-flush">
+                {% for user in users %}
+                <li class="list-group-item px-0">
+                    <div class="fw-semibold">{{ user['name'] }}</div>
+                    <div class="small text-muted">ID {{ user['user_id'] }} &middot; {{ user['email'] }}</div>
+                </li>
+                {% else %}
+                <li class="list-group-item px-0 text-muted">No users found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="table-card h-100">
+            <h6 class="text-muted mb-3">Staff ({{ staff|length }})</h6>
+            <ul class="list-group list-group-flush">
+                {% for member in staff %}
+                <li class="list-group-item px-0">
+                    <div class="fw-semibold">{{ member['name'] }}</div>
+                    <div class="small text-muted">ID {{ member['user_id'] }} &middot; {{ member['email'] }}</div>
+                </li>
+                {% else %}
+                <li class="list-group-item px-0 text-muted">No staff found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

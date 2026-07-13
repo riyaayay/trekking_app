@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Update Trek</h3>
+    <p class="text-muted">{{ trek['name'] }}</p>
+</div>
+
+<div class="card form-card p-4">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Available Slots</label>
+            <input type="number" name="slots" class="form-control" value="{{ trek['slots'] }}" required>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                {% for s in ['Approved', 'Open', 'Closed', 'Completed'] %}
+                <option value="{{ s }}" {% if trek['status'] == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Save</button>
+    </form>
+</div>
+{% endblock %}

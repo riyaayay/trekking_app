@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Profile</h3>
+    <p class="text-muted">Your details and past trekking history</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card p-4">
+            <h6 class="text-muted mb-3">Edit Details</h6>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ user['name'] }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" value="{{ user['email'] }}" disabled>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Contact</label>
+                    <input type="text" name="contact" class="form-control" value="{{ user['contact'] or '' }}" pattern="[0-9]{7,15}" title="Digits only">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="table-card h-100">
+            <h6 class="text-muted mb-3">Trekking History</h6>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr><th>Trek</th><th>Location</th><th>Dates</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for record in history %}
+                        <tr>
+                            <td>{{ record['trek_name'] }}</td>
+                            <td>{{ record['location'] }}</td>
+                            <td>{{ record['start_date'] }} to {{ record['end_date'] }}</td>
+                            <td><span class="badge text-bg-light border">{{ record['status'] }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-muted text-center py-4">No completed or cancelled treks yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

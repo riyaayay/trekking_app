@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2">
+    <div>
+        <h3>Trek Staff</h3>
+        <p class="text-muted">Approve new staff sign-ups and manage existing ones</p>
+    </div>
+    <a href="{{ url_for('add_staff') }}" class="btn btn-success">Add New Staff</a>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Status</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for staff in staff_list %}
+                <tr>
+                    <td>{{ staff['user_id'] }}</td>
+                    <td>{{ staff['name'] }}</td>
+                    <td>{{ staff['email'] }}</td>
+                    <td>{{ staff['contact'] }}</td>
+                    <td>
+                        {% if not staff['approved'] %}
+                        <span class="badge text-bg-light border">Pending Approval</span>
+                        {% elif staff['blacklisted'] %}
+                        <span class="badge text-bg-light border">Blacklisted</span>
+                        {% else %}
+                        <span class="badge text-bg-light border">Active</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end action-group">
+                        {% if not staff['approved'] %}
+                        <a href="{{ url_for('approve_staff', staff_id=staff['user_id']) }}" class="btn btn-sm btn-outline-success">Approve</a>
+                        {% else %}
+                        <a href="{{ url_for('blacklist_user', user_id=staff['user_id']) }}" class="btn btn-sm btn-outline-warning">
+                            {{ 'Unblacklist' if staff['blacklisted'] else 'Blacklist' }}
+                        </a>
+                        {% endif %}
+                        <a href="{{ url_for('remove_staff', staff_id=staff['user_id']) }}" class="btn btn-sm btn-outline-danger">Remove</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-muted text-center py-4">No staff added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

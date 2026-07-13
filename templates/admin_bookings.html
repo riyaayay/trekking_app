@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>All Bookings</h3>
+    <p class="text-muted">Complete historical booking record</p>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Booking ID</th><th>User</th><th>Trek</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking['booking_id'] }}</td>
+                    <td>{{ booking['user_name'] }}</td>
+                    <td>{{ booking['trek_name'] }}</td>
+                    <td>{{ booking['booking_date'] }}</td>
+                    <td><span class="badge text-bg-light border">{{ booking['status'] }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-muted text-center py-4">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

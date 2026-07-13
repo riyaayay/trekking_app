@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Add Trek Staff</h3>
+    <p class="text-muted">Staff added here are approved automatically</p>
+</div>
+
+<div class="card form-card p-4">
+    <form method="POST">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Contact</label>
+                <input type="text" name="contact" class="form-control" pattern="[0-9]{7,15}" title="Digits only">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" minlength="6" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Add Staff</button>
+    </form>
+</div>
+{% endblock %}

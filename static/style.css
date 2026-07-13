@@ -1,0 +1,60 @@
+body {
+    background-color: #f7f7f7;
+}
+
+main {
+    min-height: 80vh;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.page-header {
+    margin-bottom: 1.75rem;
+}
+
+.page-header h3 {
+    margin-bottom: 0.25rem;
+}
+
+.page-header p {
+    margin-bottom: 0;
+}
+
+.card {
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h6 {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+}
+
+.stat-card h2 {
+    font-weight: 600;
+}
+
+.form-card {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.table-card {
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 1.25rem;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.action-group form,
+.action-group a {
+    display: inline-block;
+}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Participants</h3>
+    <p class="text-muted">{{ trek['name'] }} &middot; {{ trek['location'] }}</p>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Name</th><th>Contact</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for p in participants %}
+                <tr>
+                    <td>{{ p['name'] }}</td>
+                    <td>{{ p['contact'] }}</td>
+                    <td><span class="badge text-bg-light border">{{ p['status'] }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="text-muted text-center py-4">No participants yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2">
+    <div>
+        <h3>Treks</h3>
+        <p class="text-muted">Create, edit and assign staff to treks</p>
+    </div>
+    <a href="{{ url_for('add_trek') }}" class="btn btn-success">Add New Trek</a>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Location</th><th>Difficulty</th><th>Duration</th>
+                    <th>Slots</th><th>Staff</th><th>Status</th><th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trek in treks %}
+                <tr>
+                    <td>{{ trek['trek_id'] }}</td>
+                    <td>{{ trek['name'] }}</td>
+                    <td>{{ trek['location'] }}</td>
+                    <td>{{ trek['difficulty'] }}</td>
+                    <td>{{ trek['duration'] }} days</td>
+                    <td>{{ trek['slots'] }}</td>
+                    <td>{{ trek['staff_name'] or '—' }}</td>
+                    <td><span class="badge text-bg-light border">{{ trek['status'] }}</span></td>
+                    <td class="text-end action-group">
+                        <a href="{{ url_for('edit_trek', trek_id=trek['trek_id']) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{{ url_for('assign_staff', trek_id=trek['trek_id']) }}" class="btn btn-sm btn-outline-info">Assign Staff</a>
+                        <a href="{{ url_for('delete_trek', trek_id=trek['trek_id']) }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="9" class="text-muted text-center py-4">No treks created yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

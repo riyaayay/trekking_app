@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Welcome, {{ session['name'] }}</h3>
+    <p class="text-muted">Here's what's happening with your treks</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4">
+        <div class="card stat-card p-3 h-100">
+            <h6 class="text-muted mb-2">Available Treks</h6>
+            <h2 class="mb-0">{{ available_treks }}</h2>
+        </div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="card stat-card p-3 h-100">
+            <h6 class="text-muted mb-2">My Booked Treks</h6>
+            <h2 class="mb-0">{{ booked_treks }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4">
+    <h6 class="text-muted mb-3">Quick Actions</h6>
+    <div class="row g-2">
+        <div class="col-md-4 col-6">
+            <a href="{{ url_for('browse_treks') }}" class="btn btn-primary w-100">Browse Treks</a>
+        </div>
+        <div class="col-md-4 col-6">
+            <a href="{{ url_for('my_bookings') }}" class="btn btn-primary w-100">My Bookings</a>
+        </div>
+        <div class="col-md-4 col-6">
+            <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary w-100">Profile &amp; History</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

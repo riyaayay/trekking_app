@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Admin Dashboard</h3>
+    <p class="text-muted">Overview of the trekking system</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3 h-100">
+            <h6 class="text-muted mb-2">Treks</h6>
+            <h2 class="mb-0">{{ trek_count }}</h2>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3 h-100">
+            <h6 class="text-muted mb-2">Users</h6>
+            <h2 class="mb-0">{{ user_count }}</h2>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3 h-100">
+            <h6 class="text-muted mb-2">Staff</h6>
+            <h2 class="mb-0">{{ staff_count }}</h2>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3 h-100">
+            <h6 class="text-muted mb-2">Bookings</h6>
+            <h2 class="mb-0">{{ booking_count }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h6 class="text-muted mb-3">Quick Actions</h6>
+    <div class="row g-2">
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_treks') }}" class="btn btn-primary w-100">Manage Treks</a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_staff') }}" class="btn btn-primary w-100">Manage Staff</a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_users') }}" class="btn btn-primary w-100">View Users</a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_bookings') }}" class="btn btn-primary w-100">View Bookings</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card p-4">
+            <h6 class="text-muted mb-3">Most Booked Treks</h6>
+            <div style="position: relative; height: 260px;">
+                <canvas id="popularTreksChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card p-4">
+            <h6 class="text-muted mb-3">Booking Status Breakdown</h6>
+            <div style="position: relative; height: 260px;">
+                <canvas id="bookingStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    const popularTreksChart = document.getElementById('popularTreksChart');
+    new Chart(popularTreksChart, {
+        type: 'bar',
+        data: {
+            labels: {{ trek_labels|tojson }},
+            datasets: [{
+                label: 'Bookings',
+                data: {{ trek_totals|tojson }},
+                backgroundColor: '#0d6efd'
+            }]
+        },
+        options: {
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+        plugins: { legend: { display: false } }
+    }
+    });
+
+    const bookingStatusChart = document.getElementById('bookingStatusChart');
+    new Chart(bookingStatusChart, {
+        type: 'doughnut',
+        data: {
+            labels: {{ status_labels|tojson }},
+            datasets: [{
+                data: {{ status_totals|tojson }},
+                backgroundColor: ['#0d6efd', '#6c757d', '#adb5bd', '#495057']
+            }]
+        },
+        options: {
+        maintainAspectRatio: false
+    }
+    });
+</script>
+{% endblock %}

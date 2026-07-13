@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h3>Users</h3>
+    <p class="text-muted">All registered trekkers</p>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Status</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user['user_id'] }}</td>
+                    <td>{{ user['name'] }}</td>
+                    <td>{{ user['email'] }}</td>
+                    <td>{{ user['contact'] }}</td>
+                    <td><span class="badge text-bg-light border">{{ 'Blacklisted' if user['blacklisted'] else 'Active' }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ url_for('blacklist_user', user_id=user['user_id']) }}" class="btn btn-sm btn-outline-warning">
+                            {{ 'Unblacklist' if user['blacklisted'] else 'Blacklist' }}
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-muted text-center py-4">No users registered yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
